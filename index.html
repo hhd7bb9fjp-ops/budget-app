@@ -17,11 +17,42 @@
         .app-header h1 { margin: 0; font-size: 24px; font-weight: 800; color: #1c1c1e; letter-spacing: -0.5px; }
         .app-header p { margin: 2px 0 0 0; font-size: 12px; color: #8e8e93; font-weight: 500; }
         
-        .backup-reminder-banner { background: #fff9e6; border: 1px solid #ffe58f; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .backup-reminder-banner { background: #fff9e6; border: 1px solid #ffe58f; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: none; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
         .reminder-content { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #874d00; flex: 1; }
         .reminder-actions { display: flex; align-items: center; gap: 6px; }
         .btn-reminder-backup { background: #faad14; color: #ffffff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; margin-bottom: 0; width: auto; }
         .btn-reminder-dismiss { background: none; border: none; font-size: 16px; color: #874d00; cursor: pointer; padding: 0 4px; margin-bottom: 0; width: auto; opacity: 0.6; }
+
+        .close-month-reminder-banner { background: #eef4ff; border: 1px solid #b8d4ff; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: none; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+        .close-reminder-content { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #004085; flex: 1; }
+        .btn-reminder-close-go { background: #007aff; color: #ffffff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; margin-bottom: 0; width: auto; }
+        .btn-reminder-close-dismiss { background: none; border: none; font-size: 16px; color: #004085; cursor: pointer; padding: 0 4px; margin-bottom: 0; width: auto; opacity: 0.6; }
+
+        .month-lock-bar { background: #ffffff; border: 1px solid #e5e5ea; border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03); transition: all 0.2s ease; }
+        .month-lock-bar.locked { background: #eafaf1; border-color: #a3e4d7; }
+        .month-lock-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: #1c1c1e; user-select: none; margin: 0; flex: 1; }
+        .month-lock-bar.locked .month-lock-label { color: #1e8449; }
+        .month-lock-checkbox { width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: #34c759; flex-shrink: 0; }
+        .month-lock-status-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #f2f2f7; color: #8e8e93; }
+        .month-lock-bar.locked .month-lock-status-tag { background: #34c759; color: #ffffff; }
+
+        .btn-export-pdf {
+            width: 100%;
+            background: #1c1c1e;
+            color: #ffffff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
 
         .dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
         .card { background: #ffffff; padding: 16px; border-radius: 14px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
@@ -33,7 +64,7 @@
         .text-green { color: #34c759; }
         .text-red { color: #ff3b30; }
 
-        .filter-section { background: #ffffff; padding: 12px 16px; border-radius: 14px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; gap: 10px; align-items: center; }
+        .filter-section { background: #ffffff; padding: 12px 16px; border-radius: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display: flex; gap: 10px; align-items: center; }
         .filter-section select { margin-bottom: 0; flex: 1; }
         .btn-filter-clear { background: #8e8e93; color: white; border: none; padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; width: auto; margin-bottom: 0; }
 
@@ -174,6 +205,95 @@
         .nav-item { background: none; border: none; color: #8e8e93; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; flex: 1; padding: 4px 0; cursor: pointer; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .nav-item.active { color: #007aff; }
         .nav-item span { font-size: 18px; margin-bottom: 2px; }
+
+        /* Área de Relatório PDF (oculta na tela normal, visível apenas na impressão/PDF) */
+        #pdf-report-view { display: none; }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #1c1c1e !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container, .bottom-nav, #view-cockpit, #view-dashboard, #view-planning, #view-history, #view-settings {
+                display: none !important;
+            }
+            #pdf-report-view {
+                display: block !important;
+                width: 100%;
+                max-width: 100%;
+                padding: 12px 18px;
+                box-sizing: border-box;
+            }
+            .pdf-page-1 {
+                page-break-after: always;
+                break-after: page;
+            }
+            .pdf-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 14px;
+            }
+            .pdf-header {
+                border-bottom: 2px solid #1c1c1e;
+                padding-bottom: 8px;
+                margin-bottom: 14px;
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+            }
+            .pdf-header h1 {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 800;
+            }
+            .pdf-header span {
+                font-size: 12px;
+                color: #636366;
+                font-weight: 600;
+            }
+            .pdf-type-block {
+                margin-bottom: 16px;
+            }
+            .pdf-type-title {
+                font-size: 15px;
+                font-weight: 800;
+                background: #f2f2f7;
+                padding: 6px 10px;
+                border-left: 4px solid #007aff;
+                margin: 12px 0 8px 0;
+            }
+            .pdf-cat-block {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #e5e5ea;
+                border-radius: 8px;
+                padding: 8px 10px;
+                margin-bottom: 10px;
+            }
+            .pdf-cat-header {
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+                font-weight: 700;
+                border-bottom: 1px solid #f2f2f7;
+                padding-bottom: 4px;
+                margin-bottom: 6px;
+            }
+            .pdf-tx-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+                padding: 3px 0;
+                border-bottom: 1px dashed #f2f2f7;
+            }
+            .pdf-tx-row:last-child {
+                border-bottom: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -195,6 +315,17 @@
             <div class="reminder-actions">
                 <button type="button" class="btn-reminder-backup" onclick="exportCompleteBackup()">Backup Now</button>
                 <button type="button" class="btn-reminder-dismiss" onclick="dismissBackupReminder()" title="Dismiss">✕</button>
+            </div>
+        </div>
+
+        <div class="close-month-reminder-banner" id="close-month-reminder-banner">
+            <div class="close-reminder-content">
+                <span>📅</span>
+                <span id="close-month-reminder-text">Previous month is still open. Review and close it!</span>
+            </div>
+            <div class="reminder-actions">
+                <button type="button" class="btn-reminder-close-go" onclick="goToPreviousMonthToClose()">Review</button>
+                <button type="button" class="btn-reminder-close-dismiss" onclick="dismissCloseMonthReminder()" title="Dismiss">✕</button>
             </div>
         </div>
 
@@ -252,6 +383,18 @@
             <select id="filter-year" onchange="renderCockpit()"></select>
         </div>
 
+        <div class="month-lock-bar" id="month-lock-bar">
+            <label class="month-lock-label" for="checkbox-close-month">
+                <input type="checkbox" id="checkbox-close-month" class="month-lock-checkbox" onchange="toggleCloseMonth(this.checked)">
+                <span id="month-lock-label-text">Close Month (Lock Edits)</span>
+            </label>
+            <span class="month-lock-status-tag" id="month-lock-status-tag">OPEN</span>
+        </div>
+
+        <button type="button" class="btn-export-pdf" onclick="exportMonthlyPDFReport()">
+            <span>📄</span> Export Monthly Report (PDF)
+        </button>
+
         <div class="forecast-card" id="forecast-block">
             <div class="forecast-header">
                 <span class="forecast-title">Month-End Forecast</span>
@@ -280,12 +423,12 @@
             </div>
         </div>
 
-        <div class="chart-container">
+        <div class="chart-container" id="cockpit-planned-actual-box">
             <div class="chart-box-title">Total Expenses: Planned vs Actual</div>
             <div id="dash-plan-actual-chart"></div>
         </div>
 
-        <div class="chart-container">
+        <div class="chart-container" id="cockpit-breakdown-box">
             <div class="chart-box-title">Actual Expenses Breakdown (%)</div>
             <div id="dash-split-container"></div>
             <div id="dash-pie-area"></div>
@@ -297,7 +440,7 @@
         </div>
 
         <div class="collapsible-content" id="dash-collapsible-area">
-            <div class="dashboard">
+            <div class="dashboard" id="cockpit-summary-cards-box">
                 <div class="card dash-balance">
                     <h3>Net Balance (Actual vs Expected)</h3>
                     <p id="dash-net-balance">$ 0.00</p>
@@ -312,7 +455,7 @@
                 </div>
             </div>
 
-            <div class="chart-container">
+            <div class="chart-container" id="cockpit-category-budgets-box">
                 <div class="chart-box-title">Category Budget Progress</div>
                 <div class="gauge-list" id="category-gauge-list"></div>
             </div>
@@ -494,7 +637,7 @@
             </div>
             <div class="settings-item">
                 <span class="settings-label">Release Version</span>
-                <span class="settings-badge" id="app-version-badge">v7.3.2</span>
+                <span class="settings-badge" id="app-version-badge">v7.5</span>
             </div>
             <div class="settings-item">
                 <span class="settings-label">Architecture</span>
@@ -512,6 +655,10 @@
                 <span class="settings-label">Stored Budget Items</span>
                 <span class="settings-val" id="settings-plan-count">0</span>
             </div>
+            <div class="settings-item">
+                <span class="settings-label">Closed Months</span>
+                <span class="settings-val" id="settings-closed-count">0</span>
+            </div>
         </div>
 
         <h3>Data Backup & Export</h3>
@@ -526,6 +673,9 @@
     </div>
 
 </div>
+
+<!-- CONTAINER DEDICADO PARA EXPORTAÇÃO PDF (A4 / LETTER) -->
+<div id="pdf-report-view"></div>
 
 <!-- BARRA DE NAVEGAÇÃO -->
 <nav class="bottom-nav">
@@ -547,7 +697,7 @@
 </nav>
 
 <script>
-    const APP_VERSION = 'v7.3.2';
+    const APP_VERSION = 'v7.5';
 
     const PIE_COLORS = [
         '#007aff', '#ff3b30', '#34c759', '#ff9500', '#5856d6',
@@ -627,6 +777,12 @@
         ]
     };
 
+    const MONTH_NAMES = {
+        '01': 'January', '02': 'February', '03': 'March', '04': 'April',
+        '05': 'May', '06': 'June', '07': 'July', '08': 'August',
+        '09': 'September', '10': 'October', '11': 'November', '12': 'December'
+    };
+
     function isFixedCategory(categoryName) {
         return STRICT_FIXED_CATEGORIES.includes(categoryName);
     }
@@ -673,6 +829,353 @@
             btn.classList.toggle('open');
             area.classList.toggle('open');
         }
+    }
+
+    // --- CONTROLE DE MESES FECHADOS ---
+    let closedMonths = JSON.parse(localStorage.getItem('app_closed_months_v1')) || [];
+    let closeMonthBannerDismissed = false;
+    let pendingPreviousMonthKey = null;
+
+    function getMonthKey(year, month) {
+        return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    function isMonthClosed(year, month) {
+        if (!year || !month || month === 'ALL') return false;
+        return closedMonths.includes(getMonthKey(year, month));
+    }
+
+    function isDateInClosedMonth(dateStr) {
+        if (!dateStr || dateStr.length < 7) return false;
+        const [y, m] = dateStr.split('-');
+        return isMonthClosed(y, m);
+    }
+
+    function alertMonthLocked(year, month) {
+        const mName = MONTH_NAMES[String(month).padStart(2, '0')] || month;
+        alert(`🔒 ${mName} ${year} is closed!\n\nYou cannot add, edit, or delete transactions or planning items in a closed month. Uncheck "Close Month" in the Cockpit first.`);
+    }
+
+    function toggleCloseMonth(checked) {
+        const selMonth = document.getElementById('filter-month').value;
+        const selYear = document.getElementById('filter-year').value;
+        if (selMonth === 'ALL') return;
+
+        const key = getMonthKey(selYear, selMonth);
+        if (checked) {
+            if (!closedMonths.includes(key)) closedMonths.push(key);
+        } else {
+            closedMonths = closedMonths.filter(k => k !== key);
+        }
+        localStorage.setItem('app_closed_months_v1', JSON.stringify(closedMonths));
+        updateMonthLockUI();
+        checkCloseMonthReminder();
+    }
+
+    function updateMonthLockUI() {
+        const bar = document.getElementById('month-lock-bar');
+        const checkbox = document.getElementById('checkbox-close-month');
+        const labelText = document.getElementById('month-lock-label-text');
+        const statusTag = document.getElementById('month-lock-status-tag');
+
+        const selMonth = document.getElementById('filter-month').value;
+        const selYear = document.getElementById('filter-year').value;
+
+        if (selMonth === 'ALL') {
+            bar.style.display = 'none';
+            return;
+        }
+
+        bar.style.display = 'flex';
+        const closed = isMonthClosed(selYear, selMonth);
+        const mName = MONTH_NAMES[selMonth] || selMonth;
+
+        checkbox.checked = closed;
+        if (closed) {
+            bar.classList.add('locked');
+            labelText.innerText = `${mName} ${selYear} Closed`;
+            statusTag.innerText = 'LOCKED';
+        } else {
+            bar.classList.remove('locked');
+            labelText.innerText = `Close ${mName} ${selYear}`;
+            statusTag.innerText = 'OPEN';
+        }
+    }
+
+    function checkCloseMonthReminder() {
+        const banner = document.getElementById('close-month-reminder-banner');
+        const textEl = document.getElementById('close-month-reminder-text');
+        if (!banner || closeMonthBannerDismissed) {
+            if (banner) banner.style.display = 'none';
+            return;
+        }
+
+        const now = new Date();
+        if (now.getDate() >= 1) {
+            let prevYear = now.getFullYear();
+            let prevMonthNum = now.getMonth();
+            if (prevMonthNum === 0) {
+                prevMonthNum = 12;
+                prevYear -= 1;
+            }
+            const prevMonthStr = String(prevMonthNum).padStart(2, '0');
+            const prevYearStr = String(prevYear);
+            const prevKey = getMonthKey(prevYearStr, prevMonthStr);
+
+            const hasActivity = transactions.some(t => t.date && t.date.startsWith(prevKey)) ||
+                                planItems.some(p => p.date && p.date.startsWith(prevKey));
+
+            if (hasActivity && !closedMonths.includes(prevKey)) {
+                pendingPreviousMonthKey = prevKey;
+                const mName = MONTH_NAMES[prevMonthStr];
+                textEl.innerText = `${mName} ${prevYearStr} is still open. Close it to lock your records!`;
+                banner.style.display = 'flex';
+                return;
+            }
+        }
+
+        banner.style.display = 'none';
+    }
+
+    function goToPreviousMonthToClose() {
+        if (!pendingPreviousMonthKey) return;
+        const [y, m] = pendingPreviousMonthKey.split('-');
+        document.getElementById('filter-year').value = y;
+        document.getElementById('filter-month').value = m;
+        renderCockpit();
+        document.getElementById('month-lock-bar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function dismissCloseMonthReminder() {
+        closeMonthBannerDismissed = true;
+        const banner = document.getElementById('close-month-reminder-banner');
+        if (banner) banner.style.display = 'none';
+    }
+
+    // --- EXPORTAÇÃO DE RELATÓRIO MENSAL EM PDF (A4 / LETTER) ---
+    function exportMonthlyPDFReport() {
+        const selMonth = document.getElementById('filter-month').value;
+        const selYear = document.getElementById('filter-year').value;
+
+        if (selMonth === 'ALL') {
+            alert('Please select a specific month in the Cockpit filter before exporting the monthly PDF report.');
+            return;
+        }
+
+        const mName = MONTH_NAMES[selMonth] || selMonth;
+        const monthPrefix = `${selYear}-${selMonth}`;
+
+        // Garante que os dados da aba Cockpit estejam atualizados mesmo que Summary Cards esteja recolhido
+        const filteredTx = transactions
+            .map((t, idx) => ({ ...t, idx }))
+            .filter(t => t.date && t.date.startsWith(monthPrefix));
+
+        const effectivePlan = getEffectivePlanForMonth(selYear, selMonth);
+
+        let actInc = 0, actExp = 0;
+        const actualExpensesByCat = {};
+        filteredTx.forEach(t => {
+            const v = parseFloat(t.amount) || 0;
+            if (t.type === 'income') {
+                actInc += v;
+            } else {
+                actExp += v;
+                actualExpensesByCat[t.category] = (actualExpensesByCat[t.category] || 0) + v;
+            }
+        });
+
+        let planInc = 0, planExp = 0;
+        const categoryMap = {};
+        effectivePlan.forEach(p => {
+            const v = parseFloat(p.amount) || 0;
+            if (p.type === 'income') {
+                planInc += v;
+            } else {
+                planExp += v;
+                if (!categoryMap[p.category]) categoryMap[p.category] = { planned: 0, actual: 0 };
+                categoryMap[p.category].planned += v;
+            }
+        });
+
+        Object.entries(actualExpensesByCat).forEach(([cat, val]) => {
+            if (!categoryMap[cat]) categoryMap[cat] = { planned: 0, actual: 0 };
+            categoryMap[cat].actual += val;
+        });
+
+        const netActual = actInc - actExp;
+        const netPlan = planInc - planExp;
+
+        // Monta HTML da Página 1: Planned vs Actual, Actual Expenses Breakdown, Summary Cards & Category Budgets
+        const plannedVsActualHTML = document.getElementById('dash-plan-actual-chart').innerHTML;
+        const splitHTML = document.getElementById('dash-split-container').innerHTML;
+        const pieHTML = document.getElementById('dash-pie-area').innerHTML;
+
+        const activeCats = Object.keys(categoryMap)
+            .filter(cat => categoryMap[cat].planned > 0 || categoryMap[cat].actual > 0)
+            .sort((a, b) => categoryMap[b].planned - categoryMap[a].planned);
+
+        let gaugesHTML = '';
+        if (activeCats.length === 0) {
+            gaugesHTML = '<p style="text-align:center;color:#8e8e93;font-size:12px;">No active expense categories for this month.</p>';
+        } else {
+            activeCats.forEach(cat => {
+                const d = categoryMap[cat];
+                const p = d.planned;
+                const a = d.actual;
+                let statusText = '';
+                let statusClass = 'ok';
+                let barWidth = 0;
+
+                if (p > 0) {
+                    const perc = (a / p) * 100;
+                    barWidth = Math.min(perc, 100);
+                    if (a > p) {
+                        statusClass = 'danger';
+                        statusText = `Over by +$${(a - p).toFixed(2)}`;
+                    } else {
+                        if (perc >= 80) statusClass = 'warning';
+                        statusText = `Left: $${(p - a).toFixed(2)}`;
+                    }
+                } else {
+                    barWidth = 100;
+                    statusClass = 'danger';
+                    statusText = `Unplanned (+$${a.toFixed(2)})`;
+                }
+
+                gaugesHTML += `
+                    <div class="gauge-item">
+                        <div class="gauge-header">
+                            <span class="gauge-cat-title">${cat}</span>
+                            <span class="gauge-status ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill ${statusClass}" style="width: ${barWidth.toFixed(1)}%;"></div>
+                        </div>
+                        <div class="gauge-footer">
+                            <span>Spent: $${a.toFixed(2)}</span>
+                            <span>Budget: $${p.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Monta páginas seguintes: lançamentos do mês (despesas) hierarquizados por Tipo (Fixed / Variable), Categoria e Custo (depois Dia)
+        const expensesOnly = filteredTx.filter(t => t.type !== 'income');
+        const hierarchy = {
+            Fixed: {},
+            Variable: {}
+        };
+
+        expensesOnly.forEach(t => {
+            const typeGroup = isFixedCategory(t.category) ? 'Fixed' : 'Variable';
+            if (!hierarchy[typeGroup][t.category]) {
+                hierarchy[typeGroup][t.category] = { total: 0, items: [] };
+            }
+            const val = parseFloat(t.amount) || 0;
+            hierarchy[typeGroup][t.category].total += val;
+            hierarchy[typeGroup][t.category].items.push({ ...t, val });
+        });
+
+        function buildTypeSectionHTML(groupKey, groupTitle) {
+            const catsObj = hierarchy[groupKey];
+            const catNames = Object.keys(catsObj).sort((a, b) => catsObj[b].total - catsObj[a].total);
+
+            if (catNames.length === 0) {
+                return `
+                    <div class="pdf-type-block">
+                        <div class="pdf-type-title">${groupTitle}</div>
+                        <p style="font-size:12px;color:#8e8e93;margin:6px 0;">No ${groupKey.toLowerCase()} expenses recorded in ${mName} ${selYear}.</p>
+                    </div>
+                `;
+            }
+
+            let html = `<div class="pdf-type-block"><div class="pdf-type-title">${groupTitle}</div>`;
+            catNames.forEach(catName => {
+                const catData = catsObj[catName];
+                // Ordena por custo decrescente; em caso de empate, por data (dia) decrescente
+                const sortedItems = [...catData.items].sort((a, b) => {
+                    if (b.val !== a.val) return b.val - a.val;
+                    if (b.date !== a.date) return b.date.localeCompare(a.date);
+                    return b.idx - a.idx;
+                });
+
+                html += `
+                    <div class="pdf-cat-block">
+                        <div class="pdf-cat-header">
+                            <span>${catName}</span>
+                            <span class="text-red">Total: $${catData.total.toFixed(2)}</span>
+                        </div>
+                `;
+
+                sortedItems.forEach(item => {
+                    html += `
+                        <div class="pdf-tx-row">
+                            <span><strong>${item.date}</strong> — ${item.description || '-'}</span>
+                            <span style="font-weight:700;">$${item.val.toFixed(2)}</span>
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+            html += `</div>`;
+            return html;
+        }
+
+        const pdfContainer = document.getElementById('pdf-report-view');
+        pdfContainer.innerHTML = `
+            <div class="pdf-page-1">
+                <div class="pdf-header">
+                    <h1>Easy Budget — Monthly Report</h1>
+                    <span>${mName} ${selYear} • A4 / Letter</span>
+                </div>
+
+                <div class="pdf-section chart-container">
+                    <div class="chart-box-title">Total Expenses: Planned vs Actual</div>
+                    ${plannedVsActualHTML}
+                </div>
+
+                <div class="pdf-section chart-container">
+                    <div class="chart-box-title">Actual Expenses Breakdown (%)</div>
+                    ${splitHTML}
+                    ${pieHTML}
+                </div>
+
+                <div class="pdf-section">
+                    <div class="dashboard" style="margin-bottom:12px;">
+                        <div class="card dash-balance">
+                            <h3>Net Balance (Actual vs Expected)</h3>
+                            <p>$ ${netActual.toFixed(2)} (Exp: $${netPlan.toFixed(2)})</p>
+                        </div>
+                        <div class="card">
+                            <h3>Actual Income</h3>
+                            <p class="text-green">$ ${actInc.toFixed(2)}</p>
+                        </div>
+                        <div class="card">
+                            <h3>Actual Expenses</h3>
+                            <p class="text-red">$ ${actExp.toFixed(2)}</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container" style="margin-bottom:0;">
+                        <div class="chart-box-title">Category Budget Progress</div>
+                        <div class="gauge-list">${gaugesHTML}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pdf-page-details">
+                <div class="pdf-header">
+                    <h1>Expenses Hierarchy — ${mName} ${selYear}</h1>
+                    <span>Ordered by Type → Category → Cost & Day</span>
+                </div>
+                ${buildTypeSectionHTML('Fixed', 'Fixed (Fixo)')}
+                ${buildTypeSectionHTML('Variable', 'Variable (Variável)')}
+            </div>
+        `;
+
+        window.print();
     }
 
     function checkBackupReminder() {
@@ -930,6 +1433,8 @@
     // 1. COCKPIT
     function renderCockpit() {
         checkBackupReminder();
+        checkCloseMonthReminder();
+        updateMonthLockUI();
         renderTransactionsQuickList();
 
         const selectedMonth = document.getElementById('filter-month').value;
@@ -1190,7 +1695,7 @@
         rollingListEl.innerHTML = '';
 
         if (sortedMonths.length === 0) {
-            const emptyMsg = `<p style="text-align:center;color:#8e8e93;margin:auto;font-size:13px;width:100%;">No transactions recorded for ${selectedRange === 'ALL' ? 'any year' : selectedRange}. Select 2025 above to inspect your test data.</p>`;
+            const emptyMsg = `<p style="text-align:center;color:#8e8e93;margin:auto;font-size:13px;width:100%;">No transactions recorded for ${selectedRange === 'ALL' ? 'any year' : selectedRange}.</p>`;
             cfTrack.innerHTML = emptyMsg;
             savTrack.innerHTML = emptyMsg;
             rollingListEl.innerHTML = emptyMsg;
@@ -1368,6 +1873,12 @@
 
     window.editTx = function(index) {
         const t = transactions[index];
+        if (isDateInClosedMonth(t.date)) {
+            const [y, m] = t.date.split('-');
+            alertMonthLocked(y, m);
+            return;
+        }
+
         document.getElementById('date').value = t.date;
         document.getElementById('type').value = t.type;
         updateCategoryOptions('type', 'category', t.category);
@@ -1397,6 +1908,13 @@
     };
 
     window.removeTx = function(index) {
+        const t = transactions[index];
+        if (t && isDateInClosedMonth(t.date)) {
+            const [y, m] = t.date.split('-');
+            alertMonthLocked(y, m);
+            return;
+        }
+
         if (editingTxIndex === index) cancelEditTx();
         else if (editingTxIndex > index) editingTxIndex--;
         transactions.splice(index, 1);
@@ -1409,8 +1927,22 @@
 
     document.getElementById('transaction-form').addEventListener('submit', function(e) {
         e.preventDefault();
+        const txDate = document.getElementById('date').value || getTodayLocal();
+
+        if (isDateInClosedMonth(txDate)) {
+            const [y, m] = txDate.split('-');
+            alertMonthLocked(y, m);
+            return;
+        }
+
+        if (editingTxIndex > -1 && isDateInClosedMonth(transactions[editingTxIndex].date)) {
+            const [y, m] = transactions[editingTxIndex].date.split('-');
+            alertMonthLocked(y, m);
+            return;
+        }
+
         const itemData = {
-            date: document.getElementById('date').value || getTodayLocal(),
+            date: txDate,
             type: document.getElementById('type').value,
             category: document.getElementById('category').value,
             amount: parseFloat(document.getElementById('amount').value) || 0,
@@ -1481,11 +2013,25 @@
     }
 
     window.editPlanByCat = function(categoryName) {
+        const selMonth = document.getElementById('plan-filter-month').value;
+        const selYear = document.getElementById('plan-filter-year').value;
+        if (isMonthClosed(selYear, selMonth)) {
+            alertMonthLocked(selYear, selMonth);
+            return;
+        }
+
         const index = planItems.findIndex(item => item.category === categoryName);
         if (index > -1) editPlan(index);
     }
 
     window.removePlanByCat = function(categoryName) {
+        const selMonth = document.getElementById('plan-filter-month').value;
+        const selYear = document.getElementById('plan-filter-year').value;
+        if (isMonthClosed(selYear, selMonth)) {
+            alertMonthLocked(selYear, selMonth);
+            return;
+        }
+
         const index = planItems.findIndex(item => item.category === categoryName);
         if (index > -1) {
             if (editingPlanIndex === index) cancelEditPlan();
@@ -1500,6 +2046,13 @@
 
     window.editPlan = function(index) {
         const p = planItems[index];
+        const selMonth = document.getElementById('plan-filter-month').value;
+        const selYear = document.getElementById('plan-filter-year').value;
+        if (isMonthClosed(selYear, selMonth) || isDateInClosedMonth(p.date)) {
+            alertMonthLocked(selYear, selMonth);
+            return;
+        }
+
         document.getElementById('plan-date').value = p.date;
         document.getElementById('plan-type').value = p.type;
         updateCategoryOptions('plan-type', 'plan-category', p.category);
@@ -1529,8 +2082,22 @@
 
     document.getElementById('plan-form').addEventListener('submit', function(e) {
         e.preventDefault();
+        const planDate = document.getElementById('plan-date').value || getTodayLocal();
+        const selMonth = document.getElementById('plan-filter-month').value;
+        const selYear = document.getElementById('plan-filter-year').value;
+
+        if (isMonthClosed(selYear, selMonth)) {
+            alertMonthLocked(selYear, selMonth);
+            return;
+        }
+        if (isDateInClosedMonth(planDate)) {
+            const [y, m] = planDate.split('-');
+            alertMonthLocked(y, m);
+            return;
+        }
+
         const itemData = {
-            date: document.getElementById('plan-date').value || getTodayLocal(),
+            date: planDate,
             type: document.getElementById('plan-type').value,
             category: document.getElementById('plan-category').value,
             amount: parseFloat(document.getElementById('plan-amount').value) || 0,
@@ -1650,6 +2217,7 @@
         document.getElementById('app-version-badge').innerText = APP_VERSION;
         document.getElementById('settings-tx-count').innerText = transactions.length.toString();
         document.getElementById('settings-plan-count').innerText = planItems.length.toString();
+        document.getElementById('settings-closed-count').innerText = closedMonths.length.toString();
 
         const lastBackupStr = localStorage.getItem('app_last_backup_date');
         const backupValEl = document.getElementById('settings-last-backup');
@@ -1690,7 +2258,8 @@
             version: APP_VERSION,
             exportDate: new Date().toISOString(),
             transactions: transactions,
-            planning: planItems
+            planning: planItems,
+            closedMonths: closedMonths
         };
 
         const jsonStr = JSON.stringify(backupData, null, 2);
@@ -1724,6 +2293,10 @@
                 if (parsed.planning && Array.isArray(parsed.planning)) {
                     planItems = parsed.planning;
                     localStorage.setItem('app_plan_v2', JSON.stringify(planItems));
+                }
+                if (parsed.closedMonths && Array.isArray(parsed.closedMonths)) {
+                    closedMonths = parsed.closedMonths;
+                    localStorage.setItem('app_closed_months_v1', JSON.stringify(closedMonths));
                 }
 
                 localStorage.setItem('app_last_backup_date', new Date().getTime().toString());
