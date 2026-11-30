@@ -68,14 +68,15 @@
         .filter-section select { margin-bottom: 0; flex: 1; }
         .btn-filter-clear { background: #8e8e93; color: white; border: none; padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; white-space: nowrap; width: auto; margin-bottom: 0; }
 
-        .forecast-card { background: linear-gradient(135deg, #1c1c1e, #2c2c2e); color: #ffffff; padding: 18px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+        .forecast-card { background: linear-gradient(135deg, #1c1c1e, #2c2c2e); color: #ffffff; padding: 18px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); transition: background 0.25s ease; }
+        .forecast-card.closed-month-mode { background: linear-gradient(135deg, #0f3d2e, #185a43); border: 1px solid rgba(52, 199, 89, 0.35); }
         .forecast-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .forecast-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; }
+        .forecast-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; }
         .forecast-badge { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(255,255,255,0.15); }
         .forecast-main-val { font-size: 30px; font-weight: 800; margin: 0 0 4px 0; letter-spacing: -0.5px; }
-        .forecast-subtext { font-size: 12px; opacity: 0.75; margin-bottom: 14px; }
-        .forecast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 12px; }
-        .forecast-item h4 { margin: 0 0 2px 0; font-size: 11px; font-weight: 500; opacity: 0.7; }
+        .forecast-subtext { font-size: 12px; opacity: 0.78; margin-bottom: 14px; }
+        .forecast-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 12px; }
+        .forecast-item h4 { margin: 0 0 2px 0; font-size: 11px; font-weight: 500; opacity: 0.75; }
         .forecast-item p { margin: 0; font-size: 16px; font-weight: 700; }
 
         .split-card { background: #f8f8fa; border: 1px solid #e5e5ea; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
@@ -206,7 +207,7 @@
         .nav-item.active { color: #007aff; }
         .nav-item span { font-size: 18px; margin-bottom: 2px; }
 
-        /* Área de Relatório PDF (oculta na tela normal, visível apenas na impressão/PDF) */
+        /* Área de Relatório PDF */
         #pdf-report-view { display: none; }
 
         @media print {
@@ -228,7 +229,7 @@
                 padding: 12px 18px;
                 box-sizing: border-box;
             }
-            .pdf-page-1 {
+            .pdf-break-after {
                 page-break-after: always;
                 break-after: page;
             }
@@ -254,6 +255,11 @@
                 font-size: 12px;
                 color: #636366;
                 font-weight: 600;
+            }
+            .pdf-svg-pie {
+                width: 160px;
+                height: 160px;
+                display: block;
             }
             .pdf-type-block {
                 margin-bottom: 16px;
@@ -395,9 +401,10 @@
             <span>📄</span> Export Monthly Report (PDF)
         </button>
 
+        <!-- Card dinâmico: Month-End Forecast (quando aberto) ou Month Closed Summary (quando fechado) -->
         <div class="forecast-card" id="forecast-block">
             <div class="forecast-header">
-                <span class="forecast-title">Month-End Forecast</span>
+                <span class="forecast-title" id="forecast-card-title">Month-End Forecast</span>
                 <span class="forecast-badge" id="forecast-badge">On Track</span>
             </div>
             <div class="forecast-main-val" id="forecast-projected-balance">$ 0.00</div>
@@ -405,19 +412,19 @@
             
             <div class="forecast-grid">
                 <div class="forecast-item">
-                    <h4>Target Variance</h4>
+                    <h4 id="forecast-slot-1-label">Target Variance</h4>
                     <p id="forecast-variance">$ 0.00</p>
                 </div>
                 <div class="forecast-item">
-                    <h4>Remaining to Spend (Var)</h4>
+                    <h4 id="forecast-slot-2-label">Remaining to Spend (Var)</h4>
                     <p id="forecast-safe-spend">$ 0.00</p>
                 </div>
                 <div class="forecast-item">
-                    <h4>Unpaid Fixed Bills</h4>
+                    <h4 id="forecast-slot-3-label">Unpaid Fixed Bills</h4>
                     <p id="forecast-unpaid-fixed">$ 0.00</p>
                 </div>
                 <div class="forecast-item">
-                    <h4>Total Projected Spend</h4>
+                    <h4 id="forecast-slot-4-label">Total Projected Spend</h4>
                     <p id="forecast-total-spend">$ 0.00</p>
                 </div>
             </div>
@@ -637,7 +644,7 @@
             </div>
             <div class="settings-item">
                 <span class="settings-label">Release Version</span>
-                <span class="settings-badge" id="app-version-badge">v7.5</span>
+                <span class="settings-badge" id="app-version-badge">v7.5.2</span>
             </div>
             <div class="settings-item">
                 <span class="settings-label">Architecture</span>
@@ -674,7 +681,7 @@
 
 </div>
 
-<!-- CONTAINER DEDICADO PARA EXPORTAÇÃO PDF (A4 / LETTER) -->
+<!-- CONTAINER DEDICADO PARA EXPORTAÇÃO PDF -->
 <div id="pdf-report-view"></div>
 
 <!-- BARRA DE NAVEGAÇÃO -->
@@ -697,7 +704,7 @@
 </nav>
 
 <script>
-    const APP_VERSION = 'v7.5';
+    const APP_VERSION = 'v7.5.2';
 
     const PIE_COLORS = [
         '#007aff', '#ff3b30', '#34c759', '#ff9500', '#5856d6',
@@ -870,6 +877,12 @@
         localStorage.setItem('app_closed_months_v1', JSON.stringify(closedMonths));
         updateMonthLockUI();
         checkCloseMonthReminder();
+        renderCockpit();
+
+        // Ao fechar o mês, dispara automaticamente o backup completo (.json)
+        if (checked) {
+            exportCompleteBackup();
+        }
     }
 
     function updateMonthLockUI() {
@@ -952,6 +965,60 @@
         if (banner) banner.style.display = 'none';
     }
 
+    function buildPrintablePieHTML(categoryAmountsMap) {
+        const entries = Object.entries(categoryAmountsMap)
+            .filter(([_, val]) => val > 0)
+            .sort((a, b) => b[1] - a[1]);
+
+        const total = entries.reduce((acc, curr) => acc + curr[1], 0);
+        if (entries.length === 0 || total <= 0) {
+            return '<p style="text-align:center;color:#8e8e93;margin:14px 0;font-size:13px;">No expenses recorded for this period.</p>';
+        }
+
+        const cx = 80, cy = 80, r = 76;
+        let currentAngle = 0;
+        let pathsHTML = '';
+        let legendHTML = '';
+
+        entries.forEach(([cat, val], idx) => {
+            const perc = (val / total) * 100;
+            const angle = (perc / 100) * 360;
+            const color = PIE_COLORS[idx % PIE_COLORS.length];
+
+            if (entries.length === 1 || angle >= 359.99) {
+                pathsHTML += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" />`;
+            } else {
+                const startRad = ((currentAngle - 90) * Math.PI) / 180;
+                const endRad = ((currentAngle + angle - 90) * Math.PI) / 180;
+                const x1 = cx + r * Math.cos(startRad);
+                const y1 = cy + r * Math.sin(startRad);
+                const x2 = cx + r * Math.cos(endRad);
+                const y2 = cy + r * Math.sin(endRad);
+                const largeArc = angle > 180 ? 1 : 0;
+                pathsHTML += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${color}" />`;
+            }
+
+            currentAngle += angle;
+
+            legendHTML += `
+                <li class="pie-legend-item">
+                    <span class="pie-color-dot" style="background-color: ${color};"></span>
+                    <span class="pie-legend-text" title="${cat}">${cat}</span>
+                    <span class="pie-legend-perc">${perc.toFixed(1)}%</span>
+                </li>
+            `;
+        });
+
+        return `
+            <div class="pie-wrapper">
+                <svg class="pdf-svg-pie" viewBox="0 0 160 160" width="160" height="160" aria-label="Expenses Pie Chart">
+                    ${pathsHTML}
+                </svg>
+                <ul class="pie-legend">${legendHTML}</ul>
+            </div>
+        `;
+    }
+
     // --- EXPORTAÇÃO DE RELATÓRIO MENSAL EM PDF (A4 / LETTER) ---
     function exportMonthlyPDFReport() {
         const selMonth = document.getElementById('filter-month').value;
@@ -965,7 +1032,6 @@
         const mName = MONTH_NAMES[selMonth] || selMonth;
         const monthPrefix = `${selYear}-${selMonth}`;
 
-        // Garante que os dados da aba Cockpit estejam atualizados mesmo que Summary Cards esteja recolhido
         const filteredTx = transactions
             .map((t, idx) => ({ ...t, idx }))
             .filter(t => t.date && t.date.startsWith(monthPrefix));
@@ -1005,10 +1071,9 @@
         const netActual = actInc - actExp;
         const netPlan = planInc - planExp;
 
-        // Monta HTML da Página 1: Planned vs Actual, Actual Expenses Breakdown, Summary Cards & Category Budgets
         const plannedVsActualHTML = document.getElementById('dash-plan-actual-chart').innerHTML;
         const splitHTML = document.getElementById('dash-split-container').innerHTML;
-        const pieHTML = document.getElementById('dash-pie-area').innerHTML;
+        const printablePieHTML = buildPrintablePieHTML(actualExpensesByCat);
 
         const activeCats = Object.keys(categoryMap)
             .filter(cat => categoryMap[cat].planned > 0 || categoryMap[cat].actual > 0)
@@ -1060,7 +1125,6 @@
             });
         }
 
-        // Monta páginas seguintes: lançamentos do mês (despesas) hierarquizados por Tipo (Fixed / Variable), Categoria e Custo (depois Dia)
         const expensesOnly = filteredTx.filter(t => t.type !== 'income');
         const hierarchy = {
             Fixed: {},
@@ -1093,7 +1157,6 @@
             let html = `<div class="pdf-type-block"><div class="pdf-type-title">${groupTitle}</div>`;
             catNames.forEach(catName => {
                 const catData = catsObj[catName];
-                // Ordena por custo decrescente; em caso de empate, por data (dia) decrescente
                 const sortedItems = [...catData.items].sort((a, b) => {
                     if (b.val !== a.val) return b.val - a.val;
                     if (b.date !== a.date) return b.date.localeCompare(a.date);
@@ -1125,7 +1188,7 @@
 
         const pdfContainer = document.getElementById('pdf-report-view');
         pdfContainer.innerHTML = `
-            <div class="pdf-page-1">
+            <div class="pdf-break-after">
                 <div class="pdf-header">
                     <h1>Easy Budget — Monthly Report</h1>
                     <span>${mName} ${selYear} • A4 / Letter</span>
@@ -1136,32 +1199,37 @@
                     ${plannedVsActualHTML}
                 </div>
 
-                <div class="pdf-section chart-container">
+                <div class="pdf-section chart-container" style="margin-bottom:0;">
                     <div class="chart-box-title">Actual Expenses Breakdown (%)</div>
                     ${splitHTML}
-                    ${pieHTML}
+                    ${printablePieHTML}
+                </div>
+            </div>
+
+            <div class="pdf-section pdf-break-after">
+                <div class="pdf-header">
+                    <h1>Summary & Category Budgets</h1>
+                    <span>${mName} ${selYear}</span>
                 </div>
 
-                <div class="pdf-section">
-                    <div class="dashboard" style="margin-bottom:12px;">
-                        <div class="card dash-balance">
-                            <h3>Net Balance (Actual vs Expected)</h3>
-                            <p>$ ${netActual.toFixed(2)} (Exp: $${netPlan.toFixed(2)})</p>
-                        </div>
-                        <div class="card">
-                            <h3>Actual Income</h3>
-                            <p class="text-green">$ ${actInc.toFixed(2)}</p>
-                        </div>
-                        <div class="card">
-                            <h3>Actual Expenses</h3>
-                            <p class="text-red">$ ${actExp.toFixed(2)}</p>
-                        </div>
+                <div class="dashboard" style="margin-bottom:12px;">
+                    <div class="card dash-balance">
+                        <h3>Net Balance (Actual vs Expected)</h3>
+                        <p>$ ${netActual.toFixed(2)} (Exp: $${netPlan.toFixed(2)})</p>
                     </div>
+                    <div class="card">
+                        <h3>Actual Income</h3>
+                        <p class="text-green">$ ${actInc.toFixed(2)}</p>
+                    </div>
+                    <div class="card">
+                        <h3>Actual Expenses</h3>
+                        <p class="text-red">$ ${actExp.toFixed(2)}</p>
+                    </div>
+                </div>
 
-                    <div class="chart-container" style="margin-bottom:0;">
-                        <div class="chart-box-title">Category Budget Progress</div>
-                        <div class="gauge-list">${gaugesHTML}</div>
-                    </div>
+                <div class="chart-container" style="margin-bottom:0;">
+                    <div class="chart-box-title">Category Budget Progress</div>
+                    <div class="gauge-list">${gaugesHTML}</div>
                 </div>
             </div>
 
@@ -1439,6 +1507,7 @@
 
         const selectedMonth = document.getElementById('filter-month').value;
         const selectedYear = document.getElementById('filter-year').value;
+        const isCurrentSelectedMonthClosed = isMonthClosed(selectedYear, selectedMonth);
 
         const filteredTx = transactions.filter(t => {
             if (!t.date) return false;
@@ -1473,65 +1542,121 @@
             }
         });
 
-        const allExpenseCategories = new Set([
-            ...effectivePlan.filter(p => p.type !== 'income').map(p => p.category),
-            ...Object.keys(actualExpensesByCat)
-        ]);
-
-        let totalProjectedExpense = 0;
-        let unpaidFixedBills = 0;
-        let remainingSafeSpend = 0;
-
-        allExpenseCategories.forEach(cat => {
-            const plannedItem = effectivePlan.find(p => p.category === cat && p.type !== 'income');
-            const plannedVal = plannedItem ? (parseFloat(plannedItem.amount) || 0) : 0;
-            const actualVal = actualExpensesByCat[cat] || 0;
-            const isFixed = isFixedCategory(cat);
-
-            if (isFixed) {
-                if (actualVal > 0) {
-                    totalProjectedExpense += actualVal;
-                } else {
-                    totalProjectedExpense += plannedVal;
-                    unpaidFixedBills += plannedVal;
-                }
-            } else {
-                if (actualVal > plannedVal) {
-                    totalProjectedExpense += actualVal;
-                } else {
-                    totalProjectedExpense += plannedVal;
-                    remainingSafeSpend += (plannedVal - actualVal);
-                }
-            }
-        });
-
-        const effectiveIncome = Math.max(planInc, actInc);
-        const projectedNetBalance = effectiveIncome - totalProjectedExpense;
-        const plannedTargetNet = planInc - planExp;
-        const targetVariance = projectedNetBalance - plannedTargetNet;
-
+        const forecastBlock = document.getElementById('forecast-block');
+        const cardTitleEl = document.getElementById('forecast-card-title');
         const projEl = document.getElementById('forecast-projected-balance');
-        projEl.innerText = (projectedNetBalance >= 0 ? '+' : '-') + '$ ' + Math.abs(projectedNetBalance).toFixed(2);
-        projEl.style.color = projectedNetBalance >= 0 ? '#34c759' : '#ff3b30';
-
+        const subtextEl = document.getElementById('forecast-subtext');
         const badgeEl = document.getElementById('forecast-badge');
-        if (targetVariance >= 0) {
-            badgeEl.innerText = 'On Track';
+        const varEl = document.getElementById('forecast-variance');
+        const safeSpendEl = document.getElementById('forecast-safe-spend');
+        const unpaidFixedEl = document.getElementById('forecast-unpaid-fixed');
+        const totalSpendEl = document.getElementById('forecast-total-spend');
+
+        const netActual = actInc - actExp;
+        const netPlan = planInc - planExp;
+
+        if (isCurrentSelectedMonthClosed) {
+            // Modo Mês Fechado: substitui previsão por resultado consolidado (Actual)
+            const mName = MONTH_NAMES[selectedMonth] || selectedMonth;
+            const actualSavingsRate = actInc > 0 ? ((netActual / actInc) * 100) : 0;
+            const netDiffVsPlan = netActual - netPlan;
+
+            forecastBlock.classList.add('closed-month-mode');
+            cardTitleEl.innerText = `Month Closed • ${mName} ${selectedYear}`;
+            badgeEl.innerText = 'CLOSED ACTUAL';
             badgeEl.style.background = 'rgba(52, 199, 89, 0.25)';
             badgeEl.style.color = '#34c759';
+
+            projEl.innerText = (netActual >= 0 ? '+' : '-') + '$ ' + Math.abs(netActual).toFixed(2);
+            projEl.style.color = netActual >= 0 ? '#34c759' : '#ff3b30';
+            subtextEl.innerText = `Final actual net balance (Plan target: ${(netPlan >= 0 ? '+' : '-')}$${Math.abs(netPlan).toFixed(2)})`;
+
+            document.getElementById('forecast-slot-1-label').innerText = 'Actual Income';
+            varEl.innerText = '$ ' + actInc.toFixed(2);
+            varEl.className = 'text-green';
+
+            document.getElementById('forecast-slot-2-label').innerText = 'Actual Expenses';
+            safeSpendEl.innerText = '$ ' + actExp.toFixed(2);
+            safeSpendEl.className = 'text-red';
+
+            document.getElementById('forecast-slot-3-label').innerText = 'Actual Savings Rate';
+            unpaidFixedEl.innerText = actualSavingsRate.toFixed(1) + '%';
+            unpaidFixedEl.className = actualSavingsRate >= 0 ? 'text-green' : 'text-red';
+
+            document.getElementById('forecast-slot-4-label').innerText = 'Net Variance vs Plan';
+            totalSpendEl.innerText = (netDiffVsPlan >= 0 ? '+' : '-') + '$ ' + Math.abs(netDiffVsPlan).toFixed(2);
+            totalSpendEl.className = netDiffVsPlan >= 0 ? 'text-green' : 'text-red';
         } else {
-            badgeEl.innerText = 'Over Budget Risk';
-            badgeEl.style.background = 'rgba(255, 59, 48, 0.25)';
-            badgeEl.style.color = '#ff3b30';
+            // Modo Aberto: Month-End Forecast
+            forecastBlock.classList.remove('closed-month-mode');
+            cardTitleEl.innerText = 'Month-End Forecast';
+            subtextEl.innerText = 'Estimated Net Balance at month-end';
+
+            const allExpenseCategories = new Set([
+                ...effectivePlan.filter(p => p.type !== 'income').map(p => p.category),
+                ...Object.keys(actualExpensesByCat)
+            ]);
+
+            let totalProjectedExpense = 0;
+            let unpaidFixedBills = 0;
+            let remainingSafeSpend = 0;
+
+            allExpenseCategories.forEach(cat => {
+                const plannedItem = effectivePlan.find(p => p.category === cat && p.type !== 'income');
+                const plannedVal = plannedItem ? (parseFloat(plannedItem.amount) || 0) : 0;
+                const actualVal = actualExpensesByCat[cat] || 0;
+                const isFixed = isFixedCategory(cat);
+
+                if (isFixed) {
+                    if (actualVal > 0) {
+                        totalProjectedExpense += actualVal;
+                    } else {
+                        totalProjectedExpense += plannedVal;
+                        unpaidFixedBills += plannedVal;
+                    }
+                } else {
+                    if (actualVal > plannedVal) {
+                        totalProjectedExpense += actualVal;
+                    } else {
+                        totalProjectedExpense += plannedVal;
+                        remainingSafeSpend += (plannedVal - actualVal);
+                    }
+                }
+            });
+
+            const effectiveIncome = Math.max(planInc, actInc);
+            const projectedNetBalance = effectiveIncome - totalProjectedExpense;
+            const targetVariance = projectedNetBalance - netPlan;
+
+            projEl.innerText = (projectedNetBalance >= 0 ? '+' : '-') + '$ ' + Math.abs(projectedNetBalance).toFixed(2);
+            projEl.style.color = projectedNetBalance >= 0 ? '#34c759' : '#ff3b30';
+
+            if (targetVariance >= 0) {
+                badgeEl.innerText = 'On Track';
+                badgeEl.style.background = 'rgba(52, 199, 89, 0.25)';
+                badgeEl.style.color = '#34c759';
+            } else {
+                badgeEl.innerText = 'Over Budget Risk';
+                badgeEl.style.background = 'rgba(255, 59, 48, 0.25)';
+                badgeEl.style.color = '#ff3b30';
+            }
+
+            document.getElementById('forecast-slot-1-label').innerText = 'Target Variance';
+            varEl.innerText = (targetVariance >= 0 ? '+' : '-') + '$ ' + Math.abs(targetVariance).toFixed(2);
+            varEl.className = targetVariance >= 0 ? 'text-green' : 'text-red';
+
+            document.getElementById('forecast-slot-2-label').innerText = 'Remaining to Spend (Var)';
+            safeSpendEl.innerText = '$ ' + remainingSafeSpend.toFixed(2);
+            safeSpendEl.className = '';
+
+            document.getElementById('forecast-slot-3-label').innerText = 'Unpaid Fixed Bills';
+            unpaidFixedEl.innerText = '$ ' + unpaidFixedBills.toFixed(2);
+            unpaidFixedEl.className = '';
+
+            document.getElementById('forecast-slot-4-label').innerText = 'Total Projected Spend';
+            totalSpendEl.innerText = '$ ' + totalProjectedExpense.toFixed(2);
+            totalSpendEl.className = '';
         }
-
-        const varEl = document.getElementById('forecast-variance');
-        varEl.innerText = (targetVariance >= 0 ? '+' : '-') + '$ ' + Math.abs(targetVariance).toFixed(2);
-        varEl.className = targetVariance >= 0 ? 'text-green' : 'text-red';
-
-        document.getElementById('forecast-safe-spend').innerText = '$ ' + remainingSafeSpend.toFixed(2);
-        document.getElementById('forecast-unpaid-fixed').innerText = '$ ' + unpaidFixedBills.toFixed(2);
-        document.getElementById('forecast-total-spend').innerText = '$ ' + totalProjectedExpense.toFixed(2);
 
         const maxPlanAct = Math.max(planExp, actExp, 1);
         const planHeightPx = Math.max(Math.round((planExp / maxPlanAct) * 105), planExp > 0 ? 6 : 2);
@@ -1559,8 +1684,6 @@
 
         document.getElementById('dash-actual-inc').innerText = '$ ' + actInc.toFixed(2);
         document.getElementById('dash-actual-exp').innerText = '$ ' + actExp.toFixed(2);
-        const netActual = actInc - actExp;
-        const netPlan = planInc - planExp;
         document.getElementById('dash-net-balance').innerText = '$ ' + netActual.toFixed(2) + ' (Exp: $' + netPlan.toFixed(2) + ')';
 
         const categoryMap = {};
